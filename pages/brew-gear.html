@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <!--Open Graph Protocol for SEO-->
+
+    <meta content="Bean Boutique" property ="og:title">
+    <meta content="website" property="og:type">
+    <meta content="../images/coffer-cup.jpg" property="og:image">
+    <meta content="../index.html" property="og:url">
+    <meta name="description" content="to write a summary of the page contents">
+    <meta name="keywords" content="coffee bean, coffee,brewing equipment"> 
+
+    <title>Bean Boutique</title>
+
+    <!--Linking external resources and plugins-->
+    <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../css/style.css" >
+    
+   
+   <!-- Plugins: FontAwesome, JQuery, Isotope, and Typed.js -->
+
+    <link rel="stylesheet" href="../css/all.min.css"> 
+   
+    <script src="../scripts/jquery.min.js" defer></script>
+
+    
+    <script src="../scripts/isotope.pkgd.min.js" defer></script>
+    <script src="../scripts/typed.umd.js" defer></script>
+
+    <script src="../scripts/script.js" defer></script>
+
+</head>
+
+<body>
+
+    <button id="open-sb-btn" onclick="openSB()" aria-controls="nav-bar" aria-expanded="false" aria-label="Open Sidebar">              <!--Open sidebar button for mobile phones-->
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    
+    <div class="site">
+    <header>
+
+        <nav id="nav-bar">
+
+    
+
+            <ul>
+                <li>
+                    <button id="close-sb-btn" onclick="closeSB()" aria-label="Close Sidebar">
+                        <i class="fa-solid fa-x"></i>
+                    </button>
+                </li>                                   <!--Close sidebar button for mobile phones-->
+                <li class="logo"><a href="../index.html"><img src="../images/logo-text.png" alt="Bean Boutique logo"></a></li>
+                <li><a href="../index.html">Home</a></li>
+                <li><a  href="./selection.html">Our Coffee</a></li>
+                <li><a  class="active-link" href="./brew-gear.html">Brew Gear</a></li>
+
+                <li class="dropdown"><a href="./events.html">Events<span class ="fas fa-caret-down arrow"></span></a>
+                    
+                    <ul class="dropdown-menu">
+                        <li><a href="./events.html#coffee-toasting">Coffee Tasting</a></li>
+                        <li><a href="./events.html#brewing-classes">Brewing Classes</a></li>
+                        <li><a href="./events.html#meet-roaster">Meet the Roaster</a></li>
+				    </ul>
+                </li>
+
+
+
+                <li><a href="./offers.html">Special Offers</a></li>
+                <li><a href="#contact-us">Contacts</a></li>
+                <li class="order-cart"><a href="./selection.html">Shop Now</a></li>
+
+                <li class="nav-right">
+                        <a href="./cart.html"><i class="fas fa-cart-plus"></i></a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                        <a href="http://x.com/" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                        
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div id="overlay" onclick="closeSB()" aria-hidden="true"></div>             <!--restricts elements to be accessed by accesibility applications-->
+
+    </header>
+
+   
+    <main>
+
+       <div class="selection-container">
+            <div class="header-row">
+                <div class="details">
+                    <h1>Brewing Equipment</h1>
+                    <p>Master the art of coffee at home with our professional-grade gear.</p>
+                </div>
+                <div class="cart-nav">
+                    <div class="icon"><i class="fas fa-shopping-basket"></i> <span>Cart</span></div>
+                    <div class="item-count">0</div>
+                </div>
+            </div>
+
+            <div class="wrapper grid gear-layout">          
+                <div class="card">
+                    <img src="../images/bgp1.webp" alt="Chemex machine">
+                    <div class="content">
+                        <div class="row">
+                            <div class="details">
+                                <span>Chemex 6-Cup</span>
+                                <p>Pure flavor, iconic design.</p>
+                            </div>
+                            <div class="price">$45.00</div>
+                        </div>
+                        <div class="usage-tip">
+                            <strong>Tip:</strong> Use a medium-coarse grind for best results.
+                        </div>
+                        <div class="buttons">
+                            <button class="cart-btn" 
+                                data-name="Chemex 6-Cup" 
+                                data-price="45.00" 
+                                data-img="../images/bgp1.webp">Add to Basket</button>
+                        </div> </div>
+                </div>
+
+                <div class="card">
+
+                    <img src="../images/bgp2.webp" alt="V60 brew machine">
+
+                    <div class="content">
+                        <div class="row">
+                            <div class="details">
+                                <span>Hario V60 Ceramic</span>
+                                <p>The barista's choice for pour-over.</p>
+                            </div>
+                            <div class="price">$25.00</div>
+                        </div>
+                        <div class="usage-tip">
+                            <strong>Tip:</strong> Rinse the filter with hot water before brewing.
+                        </div>
+
+                        <div class="buttons">
+                            <button class="cart-btn" 
+                                data-name="Hario V60" 
+                                data-price="25.00" 
+                                data-img="../images/bgp2.webp">Add to Basket</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+
+                    <img src="../images/bgp1.webp" alt="Chemex machine">
+
+                    <div class="content">
+                        <div class="row">
+
+                            <div class="details">
+                                <span>Chemex 6-Cup</span>
+                                <p>Pure flavor, iconic design.</p>
+                            </div>
+
+                            <div class="price">$45.00</div>
+                        </div>
+
+                        <div class="usage-tip">
+                            <strong>Tip:</strong> Use a medium-coarse grind for best results.
+                        </div>
+
+                        <div class="buttons">
+                            <button class="cart-btn" 
+                                data-name="Chemex 6-Cup" 
+                                data-price="45.00" 
+                                data-img="../images/bgp1.webp">Add to Basket</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+
+                    <img src="../images/bgp2.webp" alt="V60 brew machine">
+
+                    <div class="content">
+                        <div class="row">
+                            <div class="details">
+                                <span>Hario V60 Ceramic</span>
+                                <p>The barista's choice for pour-over.</p>
+                            </div>
+                            <div class="price">$25.00</div>
+                        </div>
+                        <div class="usage-tip">
+                            <strong>Tip:</strong> Rinse the filter with hot water before brewing.
+                        </div>
+
+                        <div class="buttons">
+                            <button class="cart-btn" 
+                                data-name="Hario V60" 
+                                data-price="25.00" 
+                                data-img="../images/bgp2.webp">Add to Basket</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+
+                    <img src="../images/bgp1.webp" alt="Chemex machine">
+
+                    <div class="content">
+                        <div class="row">
+
+                            <div class="details">
+                                <span>Chemex 6-Cup</span>
+                                <p>Pure flavor, iconic design.</p>
+                            </div>
+
+                            <div class="price">$45.00</div>
+                        </div>
+
+                        <div class="usage-tip">
+                            <strong>Tip:</strong> Use a medium-coarse grind for best results.
+                        </div>
+
+                        <div class="buttons">
+                            <button class="cart-btn" 
+                                data-name="Chemex 6-Cup" 
+                                data-price="45.00" 
+                                data-img="../images/bgp1.webp">Add to Basket</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+
+                    <img src="../images/bgp2.webp" alt="V60 brew machine">
+
+                    <div class="content">
+                        <div class="row">
+                            <div class="details">
+                                <span>Hario V60 Ceramic</span>
+                                <p>The barista's choice for pour-over.</p>
+                            </div>
+                            <div class="price">$25.00</div>
+                        </div>
+                        <div class="usage-tip">
+                            <strong>Tip:</strong> Rinse the filter with hot water before brewing.
+                        </div>
+
+                        <div class="buttons">
+                            <button class="cart-btn" 
+                                data-name="Hario V60" 
+                                data-price="25.00" 
+                                data-img="../images/bgp2.webp">Add to Basket</button>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+    </div>
+
+        <div id="cart-toast"></div>
+
+
+    </main>
+
+
+
+
+
+
+
+    <footer class = "footer">
+
+    <div class="footer-container">
+
+
+                    <!--LOCATION-->
+        <div class="column1">
+            <div class="wrapper" id="location">
+
+                <div class="info"><h2>Find Us</h2></div>
+
+                <div class="map-box">
+                    
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3798.3647339580434!2d31.047704874667836!3d-17.821528976128754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1931a51dfb6ddaab%3A0x86a9c8377ddbbe2e!2sSpeciss%20College!5e0!3m2!1sen!2szw!4v1776622482667!5m2!1sen!2szw" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    
+
+                </div>
+
+            </div>
+          
+        </div>
+
+
+
+
+        <div class="column2">
+            <div class="wrapper" id="login">
+
+                <div class="info"><h3>Login</h3></div>
+
+                    <div><form>
+                                                
+                            <div>
+                                <label for="login-email">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </label>
+                                <input required type="email" name="email" id="login-email" placeholder="Enter your email">
+                            </div>
+
+                            <div> 
+                                <label for="login-password">
+                                    <i class="fa-solid fa-key"></i>
+                                </label>
+                                <input required type="password" name="password" id="login-password" placeholder="Enter password">
+                            </div> 
+                            
+                            <button type="submit">Login</button>
+                    
+                        </form></div>
+
+                    </div>
+                
+            </div>
+
+         <div class="column3">
+                <div class="wrapper" id="contact-us">
+
+                <div class="info"><h2>Contact</h2>
+                        
+                        <div>
+                            <p><i class="fa-solid fa-location-dot"></i>Harare, Zimbabwe</p>
+                            <p><i class="fa-solid fa-phone"></i> 00263773441346</p>
+                            <p><a href="mailto:tamunikwa@gmail.com"><i class="fa-solid fa-at"></i>tamunikwa@gmail.com</a></p>
+                        </div>
+
+                </div>
+
+                <div><form>
+                                        
+                    <div>
+                        <label for="email">
+                            <i class="fa-solid fa-envelope"></i>
+                        </label>
+                        <input required type="email" name="email" id="email" placeholder="Enter your email here">
+                    </div>
+                    <div> 
+                        <label for="user-msg">
+                            <i class="fa-solid fa-comment-dots"></i>
+                        </label>
+                        <textarea required name="message" id="user-msg" maxlength="100" placeholder="Enter message here (max 100 characters)"></textarea>
+                    </div> 
+                    
+                    <button type="submit">SEND</button>
+			        </form>
+                </div>
+                </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+    <p>&copy; 2026 Tapiwa Arnold Munikwa. All Rights Reserved.</p>
+    </div>
+
+    </footer>
+    </div>
+
+</body>
+</html>

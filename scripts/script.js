@@ -1,0 +1,181 @@
+const openBtn = document.getElementById('open-sb-btn')
+
+const navBar = document.getElementById('nav-bar')
+
+const media = window.matchMedia("(width<800px)")
+
+media.addEventListener('change', (e) => updateNavBar(e))
+
+function updateNavBar(e){
+  const isMobile = e.matches
+  console.log(isMobile)
+  if(isMobile){
+    navBar.setAttribute('inert', '')
+  }
+  else{
+                              // for desktop
+    navBar.removeAttribute('inert')
+  }
+}
+
+
+function openSB(){
+    navBar.classList.add('show')
+    openBtn.setAttribute('aria-expanded', 'true')
+    navBar.removeAttribute('inert')
+}
+
+function closeSB(){
+    navBar.classList.remove('show')
+    openBtn.setAttribute('aria-expanded', 'false')
+    navBar.setAttribute('inert', '')
+}
+
+// ---- Slider ---- //
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+const slidesContainer = document.querySelector(".slides");
+
+function showSlide(index) {
+  if (index < 0) index = slides.length - 1;
+  if (index >= slides.length) index = 0;
+  currentSlide = index;
+  slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+  dots.forEach((dot) => dot.classList.remove("active"));
+  dots[currentSlide].classList.add("active");
+}
+
+setInterval(() => {
+  showSlide(currentSlide + 1);
+}, 4000);
+
+dots.forEach((dot, idx) => {
+  dot.addEventListener("click", () => showSlide(idx));
+});
+
+// ------Selection Page Scripting -----//
+
+$(document).ready(function() {
+  // --- 1. TYPED.JS PLUGIN ---
+  if ($('#product-search').length) {
+    new Typed('#product-search', {
+      strings: ['Search for "Dark Roast"...', 'Search for "Chemex"...', 'Find your perfect brew...'],
+      typeSpeed: 50,
+      backSpeed: 30,
+      attr: 'placeholder',
+      loop: true
+    });
+  }
+
+  // --- 2. ISOTOPE PLUGIN ---
+  var $grid = $('.grid').isotope({
+    itemSelector: '.card',
+    layoutMode: 'fitRows'
+  });
+
+  $('.filter-group').on('click', 'button', function() {
+    var filterValue = $(this).attr('data-filter');
+    $grid.isotope({ filter: filterValue });
+    $('.filter-group button').removeClass('active');
+    $(this).addClass('active');
+  });
+
+  // --- 3. CART LOGIC ---
+  let cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+  updateCartCount();
+
+  $('.cart-btn').on('click', function() {
+    let btn = $(this);
+    let card = btn.closest('.card, .gear-card');
+
+    // Capture data from either card type or data-attributes
+    let productName = btn.data('name') || card.find('.details span').first().text();
+    let rawPrice = btn.data('price') || card.find('.price').text();
+    let productImage = btn.data('img') || card.find('img').attr('src');
+
+    // Ensuring price is a clean number (removes $ and letters)
+    let cleanPrice = parseFloat(String(rawPrice).replace(/[^\d.]/g, '')) || 0;
+
+    // Visual Feedback
+    btn.addClass('btn-click-animate');
+    setTimeout(() => btn.removeClass('btn-click-animate'), 100);
+
+    let toast = $("#cart-toast");
+    toast.html(`<i class="fas fa-coffee"></i> ${productName} added!`);
+    toast.addClass("show");
+    setTimeout(() => toast.removeClass("show"), 3000);
+
+    let product = {
+      id: productName,
+      name: productName,
+      price: cleanPrice,
+      image: productImage,
+      quantity: 1
+    };
+
+    let existing = cartItems.find(item => item.id === product.id);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cartItems.push(product);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cartItems));
+    updateCartCount();
+  });
+
+  function updateCartCount() {
+    let total = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+    $(".item-count").text(total);
+  }
+
+  $('.cart-nav').on('click', function() {
+    window.location.href = "cart.html";
+  });
+});
+
+
+// Modal Scripting for home page
+
+$(document).ready(function() {
+
+    // Show modal after once
+    //if (!sessionStorage.getItem('shownModal')) {
+      //  setTimeout(function() {
+        //$('#newsletter-modal').fadeIn();
+      //}, 1500);
+    //}
+
+    
+  // For demonstration purposes the function, 
+  // Show modal per reload will be used
+
+   setTimeout(function() {
+      $('#newsletter-modal').fadeIn();
+        console.log("Modal should be visible now"); 
+    }, 1500);
+
+
+    // Close Modal on X click
+    $('.close-modal').on('click', function() {
+        $('#newsletter-modal').fadeOut();
+        sessionStorage.setItem('shownModal', 'true');
+    });
+
+    // Close Modal on background click
+    $(window).on('click', function(event) {
+        if ($(event.target).is('#newsletter-modal')) {
+            $('#newsletter-modal').fadeOut();
+            sessionStorage.setItem('shownModal', 'true');
+        }
+    });
+
+    // Handle Form Submission
+    $('#modal-form').on('submit', function(e) {
+        e.preventDefault();
+        alert("Thanks! Check your email for your 15% discount code.");
+        $('#newsletter-modal').fadeOut();
+        sessionStorage.setItem('shownModal', 'true');
+    });
+});
