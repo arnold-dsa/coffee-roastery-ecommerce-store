@@ -170,7 +170,7 @@ A licence has not been chosen yet. Until one is added, all rights are reserved. 
 
 ## 👤 Author
 
-**Tapiwa Arnold Munikwa**
+**Arnold Tapiwa Munikwa**
 Level 4 Diploma in Computing student (NCC) · Harare, Zimbabwe
 GitHub: [@arnold-dsa](https://github.com/arnold-dsa)
 
