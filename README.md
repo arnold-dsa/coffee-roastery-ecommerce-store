@@ -33,7 +33,7 @@ A boutique coffee roastery e‑commerce website, built as a **Level 4 Diploma in
 
 **Bean Boutique** is a fictional small‑batch coffee roastery. Customers can browse coffee blends and brewing equipment, add items to a basket, view subscription plans, and find out about tasting and brewing events.
 
-The project started as coursework and is now my learning playground: each new feature is built by applying concepts from the modules in the NCC Level 4 Diploma in Computing (programming, databases, web development, systems analysis, networking, security and professional practice).
+The project started as coursework and is now my learning playground: each new feature is built by applying concepts from the modules in the NCC Level 4 Diploma in Computing _(Algorithms and Mathematical Concepts for Computing, Computer Networks, Computer Systems, Databases, Front End Web Development, Object Oriented System Analysis and Design, Software Engineering, Designing and Developing Object-Oriented Computer Programmes)._
 
 ---
 
