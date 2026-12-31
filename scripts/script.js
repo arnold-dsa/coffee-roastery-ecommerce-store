@@ -38,6 +38,7 @@ const dots = document.querySelectorAll(".dot");
 const slidesContainer = document.querySelector(".slides");
 
 function showSlide(index) {
+  if (!slidesContainer || slides.length === 0) return; // no slider on this page
   if (index < 0) index = slides.length - 1;
   if (index >= slides.length) index = 0;
   currentSlide = index;
@@ -46,13 +47,15 @@ function showSlide(index) {
   dots[currentSlide].classList.add("active");
 }
 
-setInterval(() => {
-  showSlide(currentSlide + 1);
-}, 4000);
+if (slidesContainer && slides.length > 0) {
+  setInterval(() => {
+    showSlide(currentSlide + 1);
+  }, 4000);
 
-dots.forEach((dot, idx) => {
-  dot.addEventListener("click", () => showSlide(idx));
-});
+  dots.forEach((dot, idx) => {
+    dot.addEventListener("click", () => showSlide(idx));
+  });
+}
 
 // ------Selection Page Scripting -----//
 
