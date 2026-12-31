@@ -40,7 +40,7 @@ The project started as coursework and is now my learning playground: each new fe
 ## ✨ Current Features (Front End)
 
 - **Home page** with animated hero section, auto‑playing image slider with dot indicators, feature sections and a newsletter pop‑up modal
-- **Our Coffee** – product grid with **Isotope** filtering (All / Dark Roast / Medium Roast / Ethiopian) and an animated search placeholder powered by **Typed.js**
+- **Our Coffee** – product grid with **Isotope** filtering (All / Dark Roast / Medium Roast / Ethiopian) and an animated search placeholder powered by **Typed.js** _(the filter buttons and search are visual only for now – see Known Limitations)_
 - **Brew Gear** – brewing equipment catalogue
 - **Shopping basket** – add items, increase/decrease quantity, remove at zero, live subtotal and total, item counter badge and "added" toast notification (persisted with `localStorage`)
 - **Special Offers** – three‑tier subscription pricing table (The Taster, The Connoisseur, The Roaster's Elite)
