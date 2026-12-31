@@ -72,10 +72,12 @@ $(document).ready(function() {
   }
 
   // --- 2. ISOTOPE PLUGIN ---
-  var $grid = $('.grid').isotope({
-    itemSelector: '.card',
-    layoutMode: 'fitRows'
-  });
+  // Only run where the plugin is loaded and there are grid items to filter
+  if ($.fn.isotope && $('.grid').length) {
+    var $grid = $('.grid').isotope({
+      itemSelector: '.card',
+      layoutMode: 'fitRows'
+    });
 
   $('.filter-group').on('click', 'button', function() {
     var filterValue = $(this).attr('data-filter');
@@ -83,6 +85,7 @@ $(document).ready(function() {
     $('.filter-group button').removeClass('active');
     $(this).addClass('active');
   });
+}
 
   // --- 3. CART LOGIC ---
   let cartItems = JSON.parse(localStorage.getItem("cart")) || [];
