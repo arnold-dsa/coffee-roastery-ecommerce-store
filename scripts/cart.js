@@ -17,7 +17,7 @@ $(document).ready(function() {
         
         list.append(`
           <div class="cart-item">
-            <img src="${item.image}" alt="${item.name}" onerror="this.src='images/placeholder.png'">
+            <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.src='../images/placeholder.svg'">
             <div class="item-info">
               <h4>${item.name}</h4>
               <p>$${itemPrice.toFixed(2)}</p>
