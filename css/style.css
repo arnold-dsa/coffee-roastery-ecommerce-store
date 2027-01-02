@@ -480,6 +480,13 @@ background: #272832;}
     padding: 40px;
 }
 
+.no-results{
+    text-align: center;
+    padding: 20px;
+    color: #3d2b1f;
+    font-size: 18px;
+}
+
 .card{
     width: calc(33.33% - 14px);
     background: #fff;

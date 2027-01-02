@@ -87,24 +87,47 @@ $(document).ready(function() {
   });
 }
 
-  // --- 2b. CATALOGUE FILTER (Our Coffee page) ---
+   // --- 2b. CATALOGUE FILTER & SEARCH (Our Coffee page) ---
   var $catalogue = $('.selection-wrapper');
   if ($catalogue.length) {
     var $cards = $catalogue.find('.card');
+    var $searchBox = $('#product-search');
+    var $noResults = $('#no-results');
     var currentFilter = '*';
+    var searchTerm = '';
+
+    // Text each card can be found by: name, description and roast/origin labels
+    var categoryLabels = { dark: 'dark roast', medium: 'medium roast', ethiopian: 'ethiopian' };
+    var getSearchText = function($card) {
+      var labels = [];
+      $.each(categoryLabels, function(cls, label) {
+        if ($card.hasClass(cls)) labels.push(label);
+      });
+      return ($card.find('.details').text() + ' ' + labels.join(' ')).toLowerCase();
+    };
 
     var applyCatalogueFilters = function() {
+      var visibleCount = 0;
       $cards.each(function() {
         var $card = $(this);
         var matchesFilter = currentFilter === '*' || $card.is(currentFilter);
-        $card.toggle(matchesFilter);
+        var matchesSearch = searchTerm === '' || getSearchText($card).indexOf(searchTerm) !== -1;
+        var show = matchesFilter && matchesSearch;
+        $card.toggle(show);
+        if (show) visibleCount++;
       });
+      $noResults.prop('hidden', visibleCount > 0);
     };
 
     $('.filter-group').on('click', 'button', function() {
       currentFilter = $(this).attr('data-filter');
       $('.filter-group button').removeClass('active');
       $(this).addClass('active');
+      applyCatalogueFilters();
+    });
+
+    $searchBox.on('input', function() {
+      searchTerm = $.trim($(this).val()).toLowerCase();
       applyCatalogueFilters();
     });
   }
