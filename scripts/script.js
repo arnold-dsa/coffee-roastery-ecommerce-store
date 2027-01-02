@@ -57,6 +57,46 @@ if (slidesContainer && slides.length > 0) {
   });
 }
 
+// ---- Cart data safety ---- //
+// localStorage can be edited by anyone through the browser's DevTools (or by any
+// other script running on this site) - never trust what comes out of it.
+// loadCart() keeps only items with a sensible shape and drops everything else.
+function loadCart() {
+  var raw;
+  try {
+    raw = JSON.parse(localStorage.getItem("cart"));
+  } catch (e) {
+    return []; // missing, blocked or corrupted
+  }
+  if (!Array.isArray(raw)) return [];
+
+  var clean = [];
+  raw.forEach(function(item) {
+    if (!item || typeof item !== "object") return;
+
+    var name = String(item.name || "").trim().slice(0, 100);
+    var price = Number(item.price);
+    var quantity = parseInt(item.quantity, 10);
+    var image = String(item.image || "");
+
+    if (!name) return;
+    if (!isFinite(price) || price < 0 || price > 100000) return;
+    if (!(quantity >= 1)) return;
+
+    // Only allow pictures from our own images folder
+    if (!/^(\.\.\/|\.\/)?images\/(?!.*\.\.)[\w\-.\/]+$/.test(image)) image = "";
+
+    clean.push({
+      id: String(item.id || name),
+      name: name,
+      price: price,
+      image: image,
+      quantity: Math.min(quantity, 99)
+    });
+  });
+  return clean;
+}
+
 // ------Selection Page Scripting -----//
 
 $(document).ready(function() {
@@ -179,7 +219,7 @@ $(document).ready(function() {
   });
 
   // --- 3. CART LOGIC ---
-  let cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+  let cartItems = loadCart();
   updateCartCount();
 
   $('.cart-btn').on('click', function() {
@@ -199,8 +239,10 @@ $(document).ready(function() {
     setTimeout(() => btn.removeClass('btn-click-animate'), 100);
 
     let toast = $("#cart-toast");
-    toast.html(`<i class="fas fa-coffee"></i> ${productName} added!`);
-    toast.addClass("show");
+      toast.empty()
+        .append('<i class="fas fa-coffee"></i> ')
+        .append(document.createTextNode(productName + " added!"));
+        toast.addClass("show");
     setTimeout(() => toast.removeClass("show"), 3000);
 
     let product = {
