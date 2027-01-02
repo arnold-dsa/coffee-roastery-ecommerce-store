@@ -263,20 +263,20 @@
 
                 <div class="info"><h3>Login</h3></div>
 
-                    <div><form>
+                    <div><form method="post" data-form="login">
                                                 
                             <div>
                                 <label for="login-email">
                                     <i class="fa-solid fa-envelope"></i>
                                 </label>
-                                <input required type="email" name="email" id="login-email" placeholder="Enter your email">
+                                <input required type="email" name="email" id="login-email" placeholder="Enter your email" autocomplete="username">
                             </div>
 
                             <div> 
                                 <label for="login-password">
                                     <i class="fa-solid fa-key"></i>
                                 </label>
-                                <input required type="password" name="password" id="login-password" placeholder="Enter password">
+                                <input required type="password" name="password" id="login-password" placeholder="Enter password" autocomplete="current-password">
                             </div> 
                             
                             <button type="submit">Login</button>
@@ -300,13 +300,13 @@
 
                 </div>
 
-                <div><form>
+                <div><form method="post" data-form="contact">
                                         
                     <div>
                         <label for="email">
                             <i class="fa-solid fa-envelope"></i>
                         </label>
-                        <input required type="email" name="email" id="email" placeholder="Enter your email here">
+                        <input required type="email" name="email" id="email" placeholder="Enter your email here" autocomplete="email">
                     </div>
                     <div> 
                         <label for="user-msg">
