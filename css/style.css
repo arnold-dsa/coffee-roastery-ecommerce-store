@@ -1231,3 +1231,15 @@ iframe{
 }
 
 @media (min-width: 600px) { .modal-img { display: block; } }
+
+
+/* Message shown when a form is not connected to a server yet */
+.form-status{
+    margin-top: 12px;
+    font-size: 14px;
+    text-align: center;
+    color: #3d2b1f;
+}
+#contact-us .form-status{
+    color: #f4eee8;
+}

@@ -155,6 +155,29 @@ $(document).ready(function() {
     });
   }
 
+
+  // --- 2c. FORMS (no back end yet) ---
+  // Login, register and contact are not connected to a server yet. Stop the browser
+  // from reloading the page (which would put what was typed in the address bar) and
+  // tell the visitor what is going on instead.
+  var formMessages = {
+    login: 'Login is not available yet. Accounts are coming soon!',
+    register: 'Registration is not available yet. Accounts are coming soon!',
+    contact: 'Messaging is not available yet. Please check back soon.'
+  };
+
+  $('form[data-form]').on('submit', function(e) {
+    e.preventDefault();
+    var $form = $(this);
+    var message = formMessages[$form.data('form')] || 'This form is not connected yet.';
+    var $status = $form.find('.form-status');
+    if (!$status.length) {
+      $status = $('<p class="form-status" role="status"></p>').appendTo($form);
+    }
+    $status.text(message);
+    this.reset(); // clear everything that was typed, including passwords
+  });
+
   // --- 3. CART LOGIC ---
   let cartItems = JSON.parse(localStorage.getItem("cart")) || [];
   updateCartCount();

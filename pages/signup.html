@@ -87,30 +87,30 @@
  <div>
             <div class="wrapper" id="register">
                    <div class="info"><h3>Register</h3></div>
-                <div><form>        
+                <div><form method="post" data-form="register">        
                     <div>
                         <label for="first-name">
                             <i class="fa-solid fa-user"></i>
                         </label>
-                        <input required type="text" name="first-name" id="first-name" placeholder="Enter your first name">
+                        <input required type="text" name="first-name" id="first-name" placeholder="Enter your first name" autocomplete="given-name">
                     </div> 
                     <div>
                         <label for="surname">
                             <i class="fa-solid fa-user"></i>
                         </label>
-                        <input required type="text" name="surname" id="surname" placeholder="Enter your surname name">
+                        <input required type="text" name="surname" id="surname" placeholder="Enter your surname name" autocomplete="family-name">
                     </div> 
                     <div>
                         <label for="reg-email">
                             <i class="fa-solid fa-envelope"></i>
                         </label>
-                        <input required type="email" name="email" id="reg-email" placeholder="Enter your email here">
+                        <input required type="email" name="email" id="reg-email" placeholder="Enter your email here" autocomplete="email">
                     </div>
                     <div> 
                         <label for="reg-password">
                             <i class="fa-solid fa-key"></i>
                         </label>
-                        <input required type="password" name="password" id="reg-password" placeholder="Enter password">
+                        <input required type="password" name="password" id="reg-password" placeholder="Enter password" autocomplete="new-password">
                     </div> 
                     <button type="submit">Register</button>
 		        </form></div>
@@ -152,20 +152,20 @@
 
                 <div class="info"><h3>Login</h3></div>
 
-                    <div><form>
+                    <div><form method="post" data-form="login">
                                                 
                             <div>
                                 <label for="login-email">
                                     <i class="fa-solid fa-envelope"></i>
                                 </label>
-                                <input required type="email" name="email" id="login-email" placeholder="Enter your email">
+                                <input required type="email" name="email" id="login-email" placeholder="Enter your email" autocomplete="username">
                             </div>
 
                             <div> 
                                 <label for="login-password">
                                     <i class="fa-solid fa-key"></i>
                                 </label>
-                                <input required type="password" name="password" id="login-password" placeholder="Enter password">
+                                <input required type="password" name="password" id="login-password" placeholder="Enter password" autocomplete="current-password">
                             </div> 
                             
                             <button type="submit">Login</button>
@@ -189,13 +189,13 @@
 
                 </div>
 
-                <div><form>
+                <div><form method="post" data-form="contact">
                                         
                     <div>
                         <label for="email">
                             <i class="fa-solid fa-envelope"></i>
                         </label>
-                        <input required type="email" name="email" id="email" placeholder="Enter your email here">
+                        <input required type="email" name="email" id="email" placeholder="Enter your email here" autocomplete="email">
                     </div>
                     <div> 
                         <label for="user-msg">
