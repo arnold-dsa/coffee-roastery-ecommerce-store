@@ -62,8 +62,10 @@ if (slidesContainer && slides.length > 0) {
 $(document).ready(function() {
   // --- 1. TYPED.JS PLUGIN ---
   if ($('#product-search').length) {
+    // A page can set its own suggestions with data-suggestions="one|two|three"
+    var suggestions = $('#product-search').attr('data-suggestions');
     new Typed('#product-search', {
-      strings: ['Search for "Dark Roast"...', 'Search for "Chemex"...', 'Find your perfect brew...'],
+      strings: suggestions ? suggestions.split('|') : ['Search for "Dark Roast"...', 'Search for "Chemex"...', 'Find your perfect brew...'],
       typeSpeed: 50,
       backSpeed: 30,
       attr: 'placeholder',
@@ -71,21 +73,42 @@ $(document).ready(function() {
     });
   }
 
-  // --- 2. ISOTOPE PLUGIN ---
-  // Only run where the plugin is loaded and there are grid items to filter
+    // --- 2. ISOTOPE PLUGIN (Brew Gear page) ---
+  // Only run where the plugin is loaded and there is a grid to filter
   if ($.fn.isotope && $('.grid').length) {
     var $grid = $('.grid').isotope({
       itemSelector: '.card',
       layoutMode: 'fitRows'
     });
+    var gearFilter = '*';
+    var gearSearch = '';
 
-  $('.filter-group').on('click', 'button', function() {
-    var filterValue = $(this).attr('data-filter');
-    $grid.isotope({ filter: filterValue });
-    $('.filter-group button').removeClass('active');
-    $(this).addClass('active');
-  });
-}
+    // Show only the items that match BOTH the filter button and the search text
+    var applyGearFilters = function() {
+      $grid.isotope({
+        filter: function() {
+          var $item = $(this); // inside an Isotope filter, "this" is the card
+          var matchesFilter = gearFilter === '*' || $item.is(gearFilter);
+          var text = $item.find('.details, .usage-tip').text().toLowerCase();
+          var matchesSearch = gearSearch === '' || text.indexOf(gearSearch) !== -1;
+          return matchesFilter && matchesSearch;
+        }
+      });
+      $('#no-results').prop('hidden', $grid.data('isotope').filteredItems.length > 0);
+    };
+
+    $('.filter-group').on('click', 'button', function() {
+      gearFilter = $(this).attr('data-filter');
+      $('.filter-group button').removeClass('active');
+      $(this).addClass('active');
+      applyGearFilters();
+    });
+
+    $('#product-search').on('input', function() {
+      gearSearch = $.trim($(this).val()).toLowerCase();
+      applyGearFilters();
+    });
+  }
 
    // --- 2b. CATALOGUE FILTER & SEARCH (Our Coffee page) ---
   var $catalogue = $('.selection-wrapper');

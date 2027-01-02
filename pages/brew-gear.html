@@ -99,14 +99,28 @@
                     <h1>Brewing Equipment</h1>
                     <p>Master the art of coffee at home with our professional-grade gear.</p>
                 </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="product-search" placeholder="" aria-label="Search brewing gear" data-suggestions="Search for Chemex...|Search for Hario V60...|Find your perfect brew...">
+                </div>
+
                 <div class="cart-nav">
                     <div class="icon"><i class="fas fa-shopping-basket"></i> <span>Cart</span></div>
                     <div class="item-count">0</div>
                 </div>
             </div>
 
+            <!-- Gear filtering using the Isotope plugin -->
+            <div class="filter-group">
+                <button class="active" data-filter="*">All Gear</button>
+                <button data-filter=".chemex">Chemex</button>
+                <button data-filter=".hario">Hario V60</button>
+            </div>
+
+            <p id="no-results" class="no-results" hidden>No gear matches your search. Try another name.</p>
+
             <div class="wrapper grid gear-layout">          
-                <div class="card">
+                <div class="card chemex">
                     <img src="../images/bgp1.webp" alt="Chemex machine">
                     <div class="content">
                         <div class="row">
@@ -127,7 +141,7 @@
                         </div> </div>
                 </div>
 
-                <div class="card">
+                <div class="card hario">
 
                     <img src="../images/bgp2.webp" alt="V60 brew machine">
 
@@ -152,7 +166,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card chemex">
 
                     <img src="../images/bgp1.webp" alt="Chemex machine">
 
@@ -180,7 +194,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card hario">
 
                     <img src="../images/bgp2.webp" alt="V60 brew machine">
 
@@ -205,7 +219,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card chemex">
 
                     <img src="../images/bgp1.webp" alt="Chemex machine">
 
@@ -233,7 +247,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card hario">
 
                     <img src="../images/bgp2.webp" alt="V60 brew machine">
 
