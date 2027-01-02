@@ -87,6 +87,28 @@ $(document).ready(function() {
   });
 }
 
+  // --- 2b. CATALOGUE FILTER (Our Coffee page) ---
+  var $catalogue = $('.selection-wrapper');
+  if ($catalogue.length) {
+    var $cards = $catalogue.find('.card');
+    var currentFilter = '*';
+
+    var applyCatalogueFilters = function() {
+      $cards.each(function() {
+        var $card = $(this);
+        var matchesFilter = currentFilter === '*' || $card.is(currentFilter);
+        $card.toggle(matchesFilter);
+      });
+    };
+
+    $('.filter-group').on('click', 'button', function() {
+      currentFilter = $(this).attr('data-filter');
+      $('.filter-group button').removeClass('active');
+      $(this).addClass('active');
+      applyCatalogueFilters();
+    });
+  }
+
   // --- 3. CART LOGIC ---
   let cartItems = JSON.parse(localStorage.getItem("cart")) || [];
   updateCartCount();
