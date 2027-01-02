@@ -100,7 +100,7 @@
                 <!-- Animated text using typed.js plugin-->
                 <div class="search-box">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="product-search" placeholder="">
+                    <input type="text" id="product-search" placeholder="" aria-label="Search coffee blends">
                 </div>
 
                 <div class="cart-nav">
@@ -118,6 +118,9 @@
             </div>
 
             <div class="selection-wrapper">
+
+            <p id="no-results" class="no-results" hidden>No blends match your search. Try another name.</p>
+
                 <div class="card dark">
                     <img src="../images/p2.png" alt="Midnight Blend">
 
